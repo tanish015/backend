@@ -9,8 +9,21 @@ import conncetDB from "./db/index.js";
 
 dotenv.config({path: './.env'});
 
-conncetDB();
+conncetDB()
 
+.then(()=>{
+    app.on("error", (error)=>{
+        console.log("Error: ",error);
+        throw error
+    })
+    app.listen(process.env.PORT || 8000,()=>{t
+        console.log(`Server is running on port ${process.env.PORT || 8000}`);
+    })
+})
+
+.catch(()=>{
+    console.log("Mongo db connection failed!",error);
+})
 
 
 /*

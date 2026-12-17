@@ -14,6 +14,8 @@
     "dev": "nodemon src/index.js"
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^4.22.3",
     "mongoose": "^9.13.5",
@@ -21,4 +23,3 @@
     "prettier": "^3.10.2"
   }
 }
-
