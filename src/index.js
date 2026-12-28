@@ -6,7 +6,7 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 import dotenv from 'dotenv';
 import conncetDB from "./db/index.js";
-
+const {app} = await import("./app.js");
 dotenv.config({path: './.env'});
 
 conncetDB()
@@ -16,12 +16,12 @@ conncetDB()
         console.log("Error: ",error);
         throw error
     })
-    app.listen(process.env.PORT || 8000,()=>{t
+    app.listen(process.env.PORT || 8000,()=>{
         console.log(`Server is running on port ${process.env.PORT || 8000}`);
     })
 })
 
-.catch(()=>{
+.catch((error)=>{
     console.log("Mongo db connection failed!",error);
 })
 
